@@ -1,0 +1,36 @@
+:root {
+  --bg: #f6f9fc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #0ea05a;
+  --pending: #dc2626;
+  --paid: #16a34a;
+  --overdue: #ca8a04;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.topbar { display:flex; justify-content:space-between; align-items:center; padding: 14px 16px; background: var(--surface); position: sticky; top:0; border-bottom:1px solid #e2e8f0; z-index:10; }
+.container { padding: 14px; padding-bottom: 78px; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 14px; box-shadow: 0 5px 20px rgba(0,0,0,.05); margin-bottom: 12px; }
+.grid { display:grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width:768px) { .grid-3 { grid-template-columns: repeat(3, 1fr);} .grid-2 { grid-template-columns: repeat(2,1fr);} }
+.btn { border:0; border-radius:12px; padding:10px 14px; font-weight:600; cursor:pointer; }
+.btn.primary { background: var(--primary); color:white; }
+.btn.warn { background: var(--overdue); color:white; }
+.btn.danger { background: var(--pending); color:white; }
+.btn.ghost { background:#e2e8f0; }
+.hidden { display:none !important; }
+input, select, textarea { width:100%; border:1px solid #cbd5e1; border-radius:12px; padding: 10px; margin-top:4px; margin-bottom:10px; }
+label { font-size:.9rem; color: var(--muted); }
+.list-item { display:flex; justify-content:space-between; align-items:start; gap:8px; padding:10px 0; border-bottom:1px solid #eef2f7; }
+.status { padding:2px 8px; border-radius:999px; font-size:.75rem; color:white; }
+.pending { background: var(--pending); }
+.paid { background: var(--paid); }
+.overdue { background: var(--overdue); }
+.bottom-nav { position:fixed; left:0; right:0; bottom:0; background:var(--surface); border-top:1px solid #e2e8f0; display:grid; grid-template-columns: repeat(4,1fr); }
+.bottom-nav a { text-align:center; padding:12px 0; text-decoration:none; color:var(--text); font-weight:600; }
+.actions { display:flex; gap:8px; flex-wrap:wrap; }
+.small { color: var(--muted); font-size:.82rem; }
+.metric { font-size:1.5rem; font-weight:800; }

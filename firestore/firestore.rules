@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+
+    match /users/{userDoc} {
+      allow read, write: if isSignedIn() && resource.data.userId == request.auth.uid || request.resource.data.userId == request.auth.uid;
+    }
+
+    match /customers/{customerId} {
+      allow read, write: if isSignedIn() && resource.data.userId == request.auth.uid || request.resource.data.userId == request.auth.uid;
+    }
+
+    match /transactions/{transactionId} {
+      allow read, write: if isSignedIn() &&
+        get(/databases/$(database)/documents/customers/$(resource.data.customerId)).data.userId == request.auth.uid ||
+        get(/databases/$(database)/documents/customers/$(request.resource.data.customerId)).data.userId == request.auth.uid;
+    }
+  }
+}
